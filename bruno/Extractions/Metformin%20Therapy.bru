@@ -1,0 +1,21 @@
+meta {
+  name: Metformin Therapy Query
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{local}}/patient_extractions/
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "query": "metformin therapy effectiveness"
+  }
+}
