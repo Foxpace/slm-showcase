@@ -9,6 +9,7 @@ dependencies = [
     "fastapi[standard]>=0.120.0",
     "langextract>=1.0.9",
     "ollama>=0.6.0",
+    "pip-system-certs>=5.3",
     "pydantic>=2.12.3",
     "pydantic-ai>=1.6.0",
 ]

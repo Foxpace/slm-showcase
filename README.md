@@ -58,7 +58,7 @@ Install the required Python packages using `uv`:
 uv sync
 ```
 
-If you don't have `uv` installed, please visit [UV official website](https://docs.astral.sh/uv/getting-started/installation/#__tabbed_1_1)
+If you don't have `uv` installed, please visit [UV official website](https://docs.astral.sh/uv/getting-started/installation/)
 
 #### Windows
 
