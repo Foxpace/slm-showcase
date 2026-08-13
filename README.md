@@ -1,129 +1,86 @@
 # Medical Lab Results Extraction and Analysis
 
-This project demonstrates medical lab result extraction and analysis using LLMs, Pydantic for data validation, and ChromaDB for semantic search.
+This project demonstrates medical lab result extraction and analysis using a local llama.cpp model, Pydantic for data validation, LangExtract for grounded information extraction, and ChromaDB for semantic search.
 
-## Project Overview
+## Project overview
 
 The notebook (`main.ipynb`) implements:
 
-- **Lab Result Conversion**: Using pydantic-ai agents to convert between different lab measurement units
-- **Information Extraction**: Using langextract to extract structured medical data from unstructured text
-- **Semantic Search**: Using ChromaDB to store and search patient lab results
+- **Lab result conversion** with structured Pydantic-AI output
+- **Information extraction** from unstructured medical text with LangExtract
+- **Semantic search** over patient lab results with ChromaDB
+- **A FastAPI endpoint** for the combined analysis pipeline
+
+Both Pydantic-AI and LangExtract connect to llama.cpp through its OpenAI-compatible API.
 
 ## Prerequisites
 
-### System Requirements
-
-- Python 3.10+
-- macOS (or Linux/Windows with appropriate shell)
-
-### Required Services
-
-- **Ollama**: Running locally on `http://localhost:11434` with at least one model installed
+- Python 3.13+
+- [`uv`](https://docs.astral.sh/uv/getting-started/installation/)
+- [Homebrew](https://brew.sh/)
 
 ## Installation
 
-### Platform-Specific Setup
-
-#### macOS/Linux
-
-### 1. Install Ollama
-
-Download and install Ollama from [ollama.ai](https://ollama.ai)
-
-### 2. Pull Required Models
+Install llama.cpp from Homebrew, then install the Python dependencies:
 
 ```bash
-ollama pull qwen3:1.7b
-# Optional alternatives:
-# ollama pull qwen3:0.6b
-# ollama pull qwen3:8b
-# ollama pull llama3.2:1b
-# ollama pull llama3.2:3b
-```
-
-### 3. Start Ollama Server
-
-```bash
-ollama serve
-```
-
-This will start the Ollama API on `http://localhost:11434`
-
-### 4. Install Python Dependencies
-
-Install the required Python packages using `uv`:
-
-```bash
+brew install llama.cpp
 uv sync
 ```
 
-If you don't have `uv` installed, please visit [UV official website](https://docs.astral.sh/uv/getting-started/installation/)
+## Start the llama.cpp server
 
-#### Windows
-
-### 1. Install Ollama
-
-Download the Ollama installer from [ollama.ai](https://ollama.ai) and run the `.exe` file. The installer will guide you through the setup process. Once installed, simply open the Ollama application from your Start Menu - it will automatically start the API server on `http://localhost:11434`.
-
-### 2. Pull Required Models
-
-Open PowerShell or Command Prompt and run:
-
-```powershell
-ollama pull qwen3:1.7b
-```
-
-### 3. Install Python Dependencies
-
-First, install `uv` on Windows. See the [official uv installation guide](https://docs.astral.sh/uv/getting-started/installation/) for detailed instructions.
-
-And use then:
+Run the Homebrew-installed server. llama.cpp downloads and caches the requested GGUF model from Hugging Face automatically:
 
 ```bash
-uv sync
+llama-server \
+  -hf Qwen/Qwen3-0.6B-GGUF:Q8_0 \
+  --alias qwen3-0.6b \
+  --jinja \
+  --host 127.0.0.1 \
+  --port 8000
 ```
+
+The notebook connects to `http://localhost:8000/v1`. If you use another model, keep `--alias` and the notebook's `MODEL_NAME` identical. The `--jinja` flag enables the model's chat template and tool calling for Pydantic-AI's structured output.
+
+Then open `main.ipynb` and run its cells in order.
+
+## Verify the server
+
+```bash
+curl http://localhost:8000/v1/models
+```
+
+A successful response should list `qwen3-0.6b`.
 
 ## Troubleshooting
 
-### Ollama Connection Error
+### Connection error
 
-``` bash
-Error: Failed to connect to http://localhost:11434
-```
+If a notebook cell cannot connect to `localhost:8000`, start the llama.cpp server and confirm the `/v1/models` request succeeds.
 
-**Solution:** Ensure Ollama is running with `ollama serve`
+### Model not found
 
-### Model Not Found
+If the server rejects `qwen3-0.6b`, make sure its `--model_alias` matches `MODEL_NAME` in the notebook.
 
-``` bash
-Error: Model 'qwen3:1.7b' not found
-```
+### Installation or acceleration issues
 
-**Solution:** Pull the model with `ollama pull qwen3:1.7b`
+Run `brew update` and reinstall the `llama.cpp` formula. Homebrew provides prebuilt bottles on supported macOS and Linux platforms.
 
-### Pydantic Validation Error
+### Pydantic validation error
 
-``` bash
-ValidationError: validation error for PatientsData
-```
+Smaller models may not reliably produce schema-conformant output. Try rerunning the request or use a larger instruct model with a compatible chat format.
 
-**Solution:** Ensure `patients.json` matches the expected structure with required fields (date, patient, content)
+### ChromaDB collection error
 
-### ChromaDB Collection Error
+Run the notebook cells in order so the in-memory collection exists before querying it.
 
-``` bash
-Error: Collection 'medical_lab_results' not found
-```
+## Project structure
 
-**Solution:** Run Cell 7 to initialize the collection before running Cell 9
-
-## Project Structure
-
-``` bash
+```text
 fit-stu/
-├── main.ipynb              # Main notebook with all workflows
-├── patients.json           # Sample patient lab data
-├── README.md              # This file
-└── pyproject.toml         # Python project configuration
+├── main.ipynb
+├── patient.json
+├── README.md
+└── pyproject.toml
 ```
