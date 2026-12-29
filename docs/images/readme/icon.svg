@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <title>Lab result extraction with a local model</title>
+  <defs>
+    <linearGradient id="tile" x2="1" y2="1">
+      <stop stop-color="#3F558E"/>
+      <stop offset="1" stop-color="#322154"/>
+    </linearGradient>
+  </defs>
+  <rect x="3" y="3" width="122" height="122" rx="30" fill="url(#tile)"/>
+  <g fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M46 26h36M53 26v28L28 93q-4 9 7 9h58q11 0 7-9L75 54V26"/>
+    <path d="M44 76q12-8 20 0t20 0" stroke="#94F5DF"/>
+    <path d="M59 90h1m13-3h1" stroke="#94F5DF" stroke-width="7"/>
+  </g>
+</svg>
