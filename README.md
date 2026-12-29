@@ -1,6 +1,25 @@
-# Medical Lab Results Extraction and Analysis
+<p align="center">
+  <img src="docs/images/readme/icon.svg" width="132" alt="Lab result extraction with a local model icon">
+</p>
 
-This project demonstrates medical lab result extraction and analysis using a local llama.cpp model, Pydantic for data validation, LangExtract for grounded information extraction, and ChromaDB for semantic search.
+<h1 align="center">Lab result extraction with a local model</h1>
+
+<p align="center">
+  Explore extraction, validation, and search in one Python notebook.
+</p>
+
+<p align="center">
+  <img alt="Python 3.13+" src="https://img.shields.io/badge/Python-3.13%2B-3776AB?logo=python&amp;logoColor=white">
+  <img alt="Runtime llama.cpp" src="https://img.shields.io/badge/Runtime-llama.cpp-385880">
+  <img alt="Search ChromaDB" src="https://img.shields.io/badge/Search-ChromaDB-993C26">
+  <a href="LICENSE"><img alt="License MIT" src="https://img.shields.io/badge/License-MIT-228363"></a>
+</p>
+
+## The idea
+
+A lab result can appear in a sentence, a structured record, or the answer to a search. The [notebook](main.ipynb) walks through each representation with example data so you can inspect what the model extracted before querying the collection.
+
+Use sample data for this experiment. Model output can contain errors.
 
 ## Project overview
 
@@ -9,7 +28,7 @@ The notebook (`main.ipynb`) implements:
 - **Lab result conversion** with structured Pydantic-AI output
 - **Information extraction** from unstructured medical text with LangExtract
 - **Semantic search** over patient lab results with ChromaDB
-- **A FastAPI endpoint** for the combined analysis pipeline
+- **A FastAPI endpoint** (`POST /patient_extractions/`) for the combined analysis pipeline
 
 Both Pydantic-AI and LangExtract connect to llama.cpp through its OpenAI-compatible API.
 
@@ -61,7 +80,7 @@ If a notebook cell cannot connect to `localhost:8000`, start the llama.cpp serve
 
 ### Model not found
 
-If the server rejects `qwen3-0.6b`, make sure its `--model_alias` matches `MODEL_NAME` in the notebook.
+If the server rejects `qwen3-0.6b`, make sure its `--alias` matches `MODEL_NAME` in the notebook.
 
 ### Installation or acceleration issues
 
@@ -78,7 +97,7 @@ Run the notebook cells in order so the in-memory collection exists before queryi
 ## Project structure
 
 ```text
-fit-stu/
+slm-showcase/
 ├── main.ipynb
 ├── patient.json
 ├── README.md
